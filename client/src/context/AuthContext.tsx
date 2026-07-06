@@ -1,10 +1,26 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import api from '../api/axios'
 
-const AuthContext = createContext()
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  subscription_tier?: string;
+  api_key?: string;
+}
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
+interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+  login: (email: string, password: string) => Promise<any>;
+  signup: (name: string, email: string, password: string) => Promise<any>;
+  logout: () => void;
+}
+
+const AuthContext = createContext<AuthContextType>({} as AuthContextType)
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -21,7 +37,7 @@ export const AuthProvider = ({ children }) => {
     setLoading(false)
   }, [])
 
-  const login = async (email, password) => {
+  const login = async (email: string, password: string) => {
     const res = await api.post('/auth/login', { email, password })
     const { token, user } = res.data
 
@@ -32,7 +48,7 @@ export const AuthProvider = ({ children }) => {
     return res.data
   }
 
-  const signup = async (name, email, password) => {
+  const signup = async (name: string, email: string, password: string) => {
     const res = await api.post('/auth/signup', { name, email, password })
     const { token, user } = res.data
 

@@ -34,7 +34,7 @@
 
 - **Frontend**: React + Vite + Tailwind CSS + Recharts (data visualization) + jsPDF (report generation)
 - **Backend**: Node.js + Express + Razorpay SDK (subscriptions)
-- **Database & Auth**: Supabase (PostgreSQL) + Row-Level Security
+- **Database & Auth**: PostgreSQL + Prisma + JWT
 - **Core AI models**: LLaMA-3.3-70B, LLaMA-4-Scout-17B, Sightengine, ZeroGPT API
 
 ---
@@ -60,8 +60,7 @@ npm install
 Create a `server/.env` file with the following variables:
 ```env
 PORT=5000
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_KEY=your_supabase_service_role_or_anon_key
+DATABASE_URL="postgresql://user:password@localhost:5432/unveil"
 GROQ_API_KEY=your_groq_api_key
 SIGHTENGINE_USER=your_sightengine_user_id
 SIGHTENGINE_SECRET=your_sightengine_secret
@@ -87,38 +86,10 @@ Open **http://localhost:5173** to view the app.
 
 ## 🗄️ Database Schema & Migrations
 
-Run these scripts in your **Supabase SQL Editor** to set up the tables:
-
-### 1. Base Tables
-```sql
-create table profiles (
-  id uuid references auth.users on delete cascade,
-  name text,
-  email text,
-  created_at timestamp default now(),
-  stripe_customer_id text,
-  stripe_subscription_id text,
-  subscription_status text default 'free',
-  subscription_tier text default 'free',
-  subscription_ends_at timestamp,
-  primary key (id)
-);
-
-create table scans (
-  id uuid default gen_random_uuid() primary key,
-  user_id uuid references profiles(id) on delete cascade,
-  type text check (type in ('text', 'url', 'image', 'video', 'news')),
-  input_preview text,
-  result text check (result in ('ai', 'human')),
-  confidence float,
-  created_at timestamp default now()
-);
-```
-
-### 2. Add Developer API Support (Migration)
-```sql
-ALTER TABLE profiles ADD COLUMN IF NOT EXISTS api_key TEXT UNIQUE;
-CREATE INDEX IF NOT EXISTS idx_profiles_api_key ON profiles(api_key);
+Run Prisma migrations to set up the tables:
+```bash
+cd server
+npx prisma migrate dev --name init
 ```
 
 ---

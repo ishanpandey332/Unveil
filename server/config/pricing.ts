@@ -8,7 +8,26 @@
  * 4. Add STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET to .env
  */
 
-const TIERS = {
+export interface TierLimits {
+  scansPerHour: number;
+  videoScansPerHour: number;
+  historyDays: number;
+}
+
+export interface Tier {
+  name: string;
+  price?: number | 'custom';
+  priceMonthly?: number;
+  priceYearly?: number;
+  stripePriceIdMonthly?: string;
+  stripePriceIdYearly?: string;
+  razorpayPlanIdMonthly?: string;
+  razorpayPlanIdYearly?: string;
+  limits: TierLimits;
+  features: string[];
+}
+
+export const TIERS: Record<string, Tier> = {
   free: {
     name: 'Free',
     price: 0,
@@ -64,26 +83,20 @@ const TIERS = {
       'Team management'
     ]
   }
+};
+
+export function getTierLimits(tier: string = 'free'): TierLimits {
+  return TIERS[tier]?.limits || TIERS.free.limits;
 }
 
-function getTierLimits(tier = 'free') {
-  return TIERS[tier]?.limits || TIERS.free.limits
-}
-
-function getTierByPriceId(priceId) {
+export function getTierByPriceId(priceId: string | undefined): string {
   if (
     priceId === TIERS.pro.stripePriceIdMonthly ||
     priceId === TIERS.pro.stripePriceIdYearly ||
     priceId === TIERS.pro.razorpayPlanIdMonthly ||
     priceId === TIERS.pro.razorpayPlanIdYearly
   ) {
-    return 'pro'
+    return 'pro';
   }
-  return 'free'
-}
-
-module.exports = {
-  TIERS,
-  getTierLimits,
-  getTierByPriceId
+  return 'free';
 }

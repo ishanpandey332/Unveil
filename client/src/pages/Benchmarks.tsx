@@ -151,13 +151,13 @@ export default function Benchmarks() {
                       <div className="bm-tooltip-title">False Positive Rate: {payload[0].payload.fpr}</div>
                       {payload.map((p, idx) => (
                         <div key={idx} className="bm-tooltip-val" style={{ color: p.color }}>
-                          {p.name}: {Math.round(p.value * 100)}%
+                          {p.name}: {Math.round(Number(p.value) * 100)}%
                         </div>
                       ))}
                     </div>
                   )
                 }} />
-                <Legend tick={{ fontSize: 12 }} wrapperStyle={{ paddingTop: 10 }} />
+                <Legend wrapperStyle={{ paddingTop: 10 }} />
                 <Line type="monotone" dataKey="Text" stroke="#60a5fa" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="Image" stroke="#a5b4fc" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="Video" stroke="#fbbf24" strokeWidth={2} dot={false} />

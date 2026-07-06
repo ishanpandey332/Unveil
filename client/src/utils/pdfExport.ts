@@ -5,21 +5,21 @@ import { jsPDF } from 'jspdf'
  * @param {Object} result - The scan result details.
  * @param {string} type - The type of scan ('text', 'image', 'video', 'url', 'news').
  */
-export const exportScanToPDF = (result, type) => {
+export const exportScanToPDF = (result: any, type: string) => {
   const doc = new jsPDF()
 
   // Base branding colors
-  const primaryColor = [11, 22, 44]       // Deep Navy (#0b162c)
-  const accentColor = [59, 130, 246]      // Bright Blue (#3b82f6)
-  const textColor = [51, 65, 85]          // Slate Gray (#334155)
-  const textDark = [15, 23, 42]           // Slate Dark (#0f172a)
-  const lightBg = [248, 250, 255]         // Very Light Ice Blue (#f8faff)
-  const borderBg = [226, 232, 240]        // Slate Light Border (#e2e8f0)
+  const primaryColor: [number, number, number] = [11, 22, 44]
+  const accentColor: [number, number, number] = [59, 130, 246]
+  const textColor: [number, number, number] = [51, 65, 85]
+  const textDark: [number, number, number] = [15, 23, 42]
+  const lightBg: [number, number, number] = [248, 250, 255]
+  const borderBg: [number, number, number] = [226, 232, 240]
 
   // Status-based colors
-  const successColor = [34, 197, 94]      // Green (#22c55e)
-  const dangerColor = [244, 63, 94]       // Red/Rose (#f43f5e)
-  const warningColor = [245, 158, 11]     // Amber (#f59e0b)
+  const successColor: [number, number, number] = [34, 197, 94]
+  const dangerColor: [number, number, number] = [244, 63, 94]
+  const warningColor: [number, number, number] = [245, 158, 11]
 
   // 1. Header Banner
   doc.setFillColor(...primaryColor)
@@ -280,10 +280,10 @@ export const exportScanToPDF = (result, type) => {
   }
 
   // 10. Footers
-  const totalPages = doc.internal.getNumberOfPages()
-  for (let i = 1; i <= totalPages; i++) {
+  const pageCount = (doc.internal as any).getNumberOfPages()
+  for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i)
-    doc.setDrawColor(...borderBg)
+    doc.setDrawColor(...(borderBg as [number, number, number]))
     doc.setLineWidth(0.5)
     doc.line(16, 280, 194, 280)
 
@@ -291,7 +291,7 @@ export const exportScanToPDF = (result, type) => {
     doc.setFontSize(8)
     doc.setTextColor(156, 163, 175) // Gray 400
     doc.text('Disclaimer: Unveil results are probabilistic and generated using automated heuristics. Accuracy is not guaranteed.', 16, 285)
-    doc.text(`Page ${i} of ${totalPages}`, 182, 285)
+    doc.text(`Page ${i} of ${pageCount}`, 194, 287, { align: 'right' })
   }
 
   // Download PDF

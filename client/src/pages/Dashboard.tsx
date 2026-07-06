@@ -479,7 +479,7 @@ const AboutModal = ({ onClose }) => (
       {[
         { label: 'Frontend', value: 'React + Vite + Tailwind' },
         { label: 'Backend', value: 'Node.js + Express' },
-        { label: 'Database', value: 'Supabase (PostgreSQL)' },
+        { label: 'Database', value: 'Prisma (PostgreSQL)' },
         { label: 'AI Engine', value: 'Groq + Sightengine' },
       ].map((t, i) => (
         <div key={i} style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.12)', borderRadius: 12, padding: '12px 14px' }}>
@@ -645,7 +645,7 @@ const ScanDetailModal = ({ scan, onClose }) => {
 }
 
 /* ── Custom Tooltip for Recharts ── */
-const CustomTooltip = ({ active, payload, label }) => {
+const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null
   return (
     <div style={{ background: 'rgba(7,9,15,0.9)', border: '1px solid rgba(59,130,246,0.25)', borderRadius: 10, padding: '8px 14px', fontFamily: 'Outfit, sans-serif' }}>
@@ -1011,7 +1011,7 @@ export default function Dashboard() {
                   </defs>
                   <XAxis dataKey="day" tick={{ fill: 'rgba(248,250,255,0.3)', fontSize: 11, fontFamily: 'Outfit' }} axisLine={false} tickLine={false} />
                   <YAxis domain={[0, 14000]} ticks={[0, 2000, 4000, 6000, 8000, 10000, 12000, 14000]} tickFormatter={v => v === 0 ? '0' : `${v / 1000}k`} tick={{ fill: 'rgba(248,250,255,0.3)', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip content={<CustomTooltip />} />
+                  <Tooltip content={CustomTooltip} />
                   <Area type="monotone" dataKey="scans" stroke="#38bdf8" strokeWidth={3} fill="url(#cyanGrad)" dot={{ r: 4, fill: '#fff', stroke: '#38bdf8', strokeWidth: 2.5 }} activeDot={{ r: 6, fill: '#fff', stroke: '#38bdf8', strokeWidth: 3 }} />
                   <Area type="monotone" dataKey="deepfakes" stroke="#a78bfa" strokeWidth={3} fill="url(#purpleGrad)" dot={{ r: 4, fill: '#fff', stroke: '#a78bfa', strokeWidth: 2.5 }} activeDot={{ r: 6, fill: '#fff', stroke: '#a78bfa', strokeWidth: 3 }} />
                 </AreaChart>
