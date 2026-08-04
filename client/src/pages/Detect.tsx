@@ -241,6 +241,7 @@ export default function Detect() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+
   /* inject CSS once */
   useEffect(() => {
     const id = 'dt-styles'

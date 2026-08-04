@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import SEO from "../components/SEO"
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -213,153 +214,161 @@ export default function Landing() {
   }
 
   return (
-    <div>
-      <div className="lp-bg">
-        <div className="lp-orb lp-o1" /><div className="lp-orb lp-o2" /><div className="lp-orb lp-o3" />
-        <div className="lp-grid" />
-      </div>
+    <>
+      <SEO
+        title="Unveil | AI Content Detector"
+        description="Detect AI-generated text, images, videos, and fake news with Unveil."
+      />
 
-      {/* NAV */}
-      <nav className="lp-nav">
-        <div className="lp-logo">UNVEIL</div>
-        <div className="lp-nav-links">
-          {['Features', 'How It Works', 'Pricing'].map(l => (
-            <button key={l} className="lp-nav-link" onClick={() => l === 'Pricing' && navigate('/pricing')}>{l}</button>
-          ))}
+      <div></div>
+      <div>
+        <div className="lp-bg">
+          <div className="lp-orb lp-o1" /><div className="lp-orb lp-o2" /><div className="lp-orb lp-o3" />
+          <div className="lp-grid" />
         </div>
-        <div className="lp-nav-right">
-          <button className="lp-btn-ghost" onClick={() => navigate('/login')}>Login</button>
-          <button className="lp-btn-primary" onClick={() => navigate('/signup')}>Get Started</button>
-        </div>
-      </nav>
 
-      {/* HERO */}
-      <section className="lp-hero">
-        <div className="lp-badge">
-          <span className="lp-badge-dot" />
-          Advanced AI Content Detection
-        </div>
-        <h1 className="lp-h1">
-          <span className="lp-h1-white">Detect AI-Generated</span>
-          <span className="lp-h1-grad">Content Instantly</span>
-        </h1>
-        <p className="lp-sub">
-          Advanced AI-powered detection for fake news, synthetic text, AI images, and deepfake videos — all in one platform.
-        </p>
-        <div className="lp-hero-btns">
-          <button className="lp-hero-btn-primary" onClick={() => navigate('/signup')}>Start Detecting Free →</button>
-          <button className="lp-hero-btn-ghost" onClick={() => navigate('/login')}>Sign In</button>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <div className="lp-stats">
-        {[
-          { num: '4-in-1', lbl: 'Detection Types' },
-          { num: '6+', lbl: 'AI Models Used' },
-          { num: '<3s', lbl: 'Avg Analysis' },
-          { num: 'Free', lbl: 'To Start' },
-        ].map((s, i) => (
-          <div key={i} className="lp-stat">
-            <div className="lp-stat-num">{s.num}</div>
-            <div className="lp-stat-lbl">{s.lbl}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* FEATURES */}
-      <section className="lp-section">
-        <div className="lp-section-label">What We Detect</div>
-        <h2 className="lp-section-title">One platform for <span>all AI content</span></h2>
-        <p className="lp-section-sub">From text to video, Unveil has every type of AI-generated content covered with specialized detection models.</p>
-        <div className="lp-features">
-          {features.map((f, i) => (
-            <div key={i} className="lp-feat">
-              <div className="lp-feat-icon">{f.icon}</div>
-              <div className="lp-feat-title">{f.title}</div>
-              <div className="lp-feat-desc">{f.desc}</div>
-              <div className="lp-feat-tag">{f.tag}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* DEMO */}
-      <section className="lp-section">
-        <div className="lp-section-label">Live Demo</div>
-        <h2 className="lp-section-title">See it in <span>action</span></h2>
-        <p className="lp-section-sub">Watch how Unveil analyzes different types of content in real time.</p>
-        <div className="lp-demo">
-          <div className="lp-demo-tabs">
-            {['text', 'image', 'news'].map(t => (
-              <button key={t} className={`lp-demo-tab ${demoTab === t ? 'active' : ''}`}
-                onClick={() => setDemoTab(t)}>
-                {t === 'text' ? '📝 Text' : t === 'image' ? '🖼️ Image' : '📰 News'}
-              </button>
+        {/* NAV */}
+        <nav className="lp-nav">
+          <div className="lp-logo">UNVEIL</div>
+          <div className="lp-nav-links">
+            {['Features', 'How It Works', 'Pricing'].map(l => (
+              <button key={l} className="lp-nav-link" onClick={() => l === 'Pricing' && navigate('/pricing')}>{l}</button>
             ))}
           </div>
-          <div className="lp-demo-body">
-            <div className="lp-demo-placeholder">{demoTexts[demoTab]}</div>
-            {demoTab === 'text' && (
-              <div className="lp-demo-result">
-                <span className="lp-demo-badge lp-badge-ai">🤖 AI Generated</span>
-                <span className="lp-demo-badge lp-badge-conf">94% Confidence</span>
-              </div>
-            )}
-            {demoTab === 'news' && (
-              <div className="lp-demo-result">
-                <span className="lp-demo-badge lp-badge-ai">❌ Likely False</span>
-                <span className="lp-demo-badge lp-badge-conf">Credibility: 18%</span>
-              </div>
-            )}
-            {demoTab === 'image' && (
-              <div style={{ marginTop: 14 }}>
-                <button className="lp-hero-btn-primary" style={{ fontSize: 13, padding: '10px 24px' }}
-                  onClick={() => navigate('/signup')}>
-                  Try Image Detection →
-                </button>
-              </div>
-            )}
+          <div className="lp-nav-right">
+            <button className="lp-btn-ghost" onClick={() => navigate('/login')}>Login</button>
+            <button className="lp-btn-primary" onClick={() => navigate('/signup')}>Get Started</button>
           </div>
-        </div>
-      </section>
+        </nav>
 
-      {/* HOW IT WORKS */}
-      <section className="lp-section">
-        <div className="lp-section-label">How It Works</div>
-        <h2 className="lp-section-title">Three steps to <span>truth</span></h2>
-        <p className="lp-section-sub">Unveil makes AI content detection simple, fast, and accurate.</p>
-        <div className="lp-steps">
-          {steps.map((s, i) => (
-            <div key={i} className="lp-step">
-              <div className="lp-step-num">STEP {s.num}</div>
-              <div className="lp-step-icon">{s.icon}</div>
-              <div className="lp-step-title">{s.title}</div>
-              <div className="lp-step-desc">{s.desc}</div>
+        {/* HERO */}
+        <section className="lp-hero">
+          <div className="lp-badge">
+            <span className="lp-badge-dot" />
+            Advanced AI Content Detection
+          </div>
+          <h1 className="lp-h1">
+            <span className="lp-h1-white">Detect AI-Generated</span>
+            <span className="lp-h1-grad">Content Instantly</span>
+          </h1>
+          <p className="lp-sub">
+            Advanced AI-powered detection for fake news, synthetic text, AI images, and deepfake videos — all in one platform.
+          </p>
+          <div className="lp-hero-btns">
+            <button className="lp-hero-btn-primary" onClick={() => navigate('/signup')}>Start Detecting Free →</button>
+            <button className="lp-hero-btn-ghost" onClick={() => navigate('/login')}>Sign In</button>
+          </div>
+        </section>
+
+        {/* STATS */}
+        <div className="lp-stats">
+          {[
+            { num: '4-in-1', lbl: 'Detection Types' },
+            { num: '6+', lbl: 'AI Models Used' },
+            { num: '<3s', lbl: 'Avg Analysis' },
+            { num: 'Free', lbl: 'To Start' },
+          ].map((s, i) => (
+            <div key={i} className="lp-stat">
+              <div className="lp-stat-num">{s.num}</div>
+              <div className="lp-stat-lbl">{s.lbl}</div>
             </div>
           ))}
         </div>
-      </section>
 
-      {/* CTA */}
-      <div className="lp-cta">
-        <div className="lp-cta-title">Ready to <span>Unveil the truth?</span></div>
-        <p className="lp-cta-sub">Start detecting AI content today. Free tier available, no credit card required.</p>
-        <div className="lp-hero-btns">
-          <button className="lp-hero-btn-primary" onClick={() => navigate('/signup')}>Create Free Account →</button>
-          <button className="lp-hero-btn-ghost" onClick={() => navigate('/login')}>Sign In</button>
+        {/* FEATURES */}
+        <section className="lp-section">
+          <div className="lp-section-label">What We Detect</div>
+          <h2 className="lp-section-title">One platform for <span>all AI content</span></h2>
+          <p className="lp-section-sub">From text to video, Unveil has every type of AI-generated content covered with specialized detection models.</p>
+          <div className="lp-features">
+            {features.map((f, i) => (
+              <div key={i} className="lp-feat">
+                <div className="lp-feat-icon">{f.icon}</div>
+                <div className="lp-feat-title">{f.title}</div>
+                <div className="lp-feat-desc">{f.desc}</div>
+                <div className="lp-feat-tag">{f.tag}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* DEMO */}
+        <section className="lp-section">
+          <div className="lp-section-label">Live Demo</div>
+          <h2 className="lp-section-title">See it in <span>action</span></h2>
+          <p className="lp-section-sub">Watch how Unveil analyzes different types of content in real time.</p>
+          <div className="lp-demo">
+            <div className="lp-demo-tabs">
+              {['text', 'image', 'news'].map(t => (
+                <button key={t} className={`lp-demo-tab ${demoTab === t ? 'active' : ''}`}
+                  onClick={() => setDemoTab(t)}>
+                  {t === 'text' ? '📝 Text' : t === 'image' ? '🖼️ Image' : '📰 News'}
+                </button>
+              ))}
+            </div>
+            <div className="lp-demo-body">
+              <div className="lp-demo-placeholder">{demoTexts[demoTab]}</div>
+              {demoTab === 'text' && (
+                <div className="lp-demo-result">
+                  <span className="lp-demo-badge lp-badge-ai">🤖 AI Generated</span>
+                  <span className="lp-demo-badge lp-badge-conf">94% Confidence</span>
+                </div>
+              )}
+              {demoTab === 'news' && (
+                <div className="lp-demo-result">
+                  <span className="lp-demo-badge lp-badge-ai">❌ Likely False</span>
+                  <span className="lp-demo-badge lp-badge-conf">Credibility: 18%</span>
+                </div>
+              )}
+              {demoTab === 'image' && (
+                <div style={{ marginTop: 14 }}>
+                  <button className="lp-hero-btn-primary" style={{ fontSize: 13, padding: '10px 24px' }}
+                    onClick={() => navigate('/signup')}>
+                    Try Image Detection →
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="lp-section">
+          <div className="lp-section-label">How It Works</div>
+          <h2 className="lp-section-title">Three steps to <span>truth</span></h2>
+          <p className="lp-section-sub">Unveil makes AI content detection simple, fast, and accurate.</p>
+          <div className="lp-steps">
+            {steps.map((s, i) => (
+              <div key={i} className="lp-step">
+                <div className="lp-step-num">STEP {s.num}</div>
+                <div className="lp-step-icon">{s.icon}</div>
+                <div className="lp-step-title">{s.title}</div>
+                <div className="lp-step-desc">{s.desc}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <div className="lp-cta">
+          <div className="lp-cta-title">Ready to <span>Unveil the truth?</span></div>
+          <p className="lp-cta-sub">Start detecting AI content today. Free tier available, no credit card required.</p>
+          <div className="lp-hero-btns">
+            <button className="lp-hero-btn-primary" onClick={() => navigate('/signup')}>Create Free Account →</button>
+            <button className="lp-hero-btn-ghost" onClick={() => navigate('/login')}>Sign In</button>
+          </div>
         </div>
+
+        {/* FOOTER */}
+        <footer className="lp-footer">
+          <div className="lp-footer-copy">© 2026 Unveil · AI Content Detection</div>
+          <div className="lp-footer-links">
+            {['Privacy', 'Terms', 'Contact', 'GitHub'].map(l => (
+              <span key={l} className="lp-footer-link">{l}</span>
+            ))}
+          </div>
+        </footer>
       </div>
-
-      {/* FOOTER */}
-      <footer className="lp-footer">
-        <div className="lp-footer-copy">© 2026 Unveil · AI Content Detection</div>
-        <div className="lp-footer-links">
-          {['Privacy', 'Terms', 'Contact', 'GitHub'].map(l => (
-            <span key={l} className="lp-footer-link">{l}</span>
-          ))}
-        </div>
-      </footer>
-    </div>
+    </>
   )
 }

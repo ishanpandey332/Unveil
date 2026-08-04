@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unveil-drab-chi.vercel.app/sitemap.xml

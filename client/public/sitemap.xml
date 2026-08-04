@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/</loc>
+  </url>
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/login</loc>
+  </url>
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/signup</loc>
+  </url>
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/pricing</loc>
+  </url>
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/docs</loc>
+  </url>
+
+  <url>
+    <loc>https://unveil-drab-chi.vercel.app/benchmarks</loc>
+  </url>
+
+</urlset>
