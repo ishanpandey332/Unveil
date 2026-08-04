@@ -4,7 +4,7 @@ import axios from 'axios'
 const api = axios.create({
   baseURL: import.meta.env.DEV
     ? 'http://localhost:5000/api'
-    : 'https://unveil-backend-z72n.onrender.com/api',
+    : 'https://unveil-w8qy.onrender.com/api',
 })
 
 api.interceptors.request.use((config) => {
@@ -29,7 +29,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       // Only handle 401 for protected routes, not login/signup
       const isAuthRoute = error.config?.url?.includes('/auth/login') ||
-                          error.config?.url?.includes('/auth/signup')
+        error.config?.url?.includes('/auth/signup')
       if (!isAuthRoute) {
         localStorage.removeItem('token')
         localStorage.removeItem('user')
