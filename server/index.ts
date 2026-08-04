@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+dotenv.config();
+console.log("DATABASE_URL =", process.env.DATABASE_URL);
 import authRoutes from './routes/auth';
 import detectRoutes from './routes/detect';
 import stripeRoutes from './routes/stripe';
@@ -8,7 +10,7 @@ import paymentsRoutes from './routes/payments';
 import { globalLimiter } from './middleware/rateLimit';
 import prisma from './config/prisma';
 
-dotenv.config();
+
 
 const app = express();
 
