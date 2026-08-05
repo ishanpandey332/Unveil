@@ -17,22 +17,27 @@ const CSS = `
     --border-b: rgba(255,255,255,0.22);
     --glass: rgba(255,255,255,0.08);
     --glass2: rgba(255,255,255,0.15);
+    --blue: #3b82f6;
+    --indigo: #6366f1;
   }
-  html, body, #root { min-height: 100%; }
+  html, body, #root { height: 100%; min-height: 100%; }
   body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.25); border-radius: 100px; }
 
+  /* background orbs */
   .dt-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .dt-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
   .dt-o1 { width: 650px; height: 650px; top: -250px; left: -180px;
     background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, rgba(99,102,241,0.1) 40%, transparent 70%); }
   .dt-o2 { width: 450px; height: 450px; bottom: -150px; right: -100px;
     background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, rgba(59,130,246,0.07) 40%, transparent 70%); }
+  .dt-o3 { width: 300px; height: 300px; top: 45%; left: 42%;
+    background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%); }
   .dt-grid {
     position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px);
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
   }
@@ -51,7 +56,7 @@ const CSS = `
   }
   .dt-back {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 18px; border-radius: 100px;
+    padding: 9px 18px; border-radius: 100px;
     background: var(--glass); border: 1px solid var(--border);
     color: var(--text2); font-size: 13px; font-weight: 600;
     font-family: 'Outfit', sans-serif; cursor: pointer; transition: all 0.2s;
@@ -60,9 +65,9 @@ const CSS = `
 
   .dt-wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
 
-  .dt-page-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
-  .dt-page-title span { background: linear-gradient(90deg, #60a5fa, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .dt-page-sub { font-size: 14px; color: var(--text3); margin-bottom: 36px; }
+  .dt-page-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 5px; }
+  .dt-page-title span { background: linear-gradient(90deg, #2856c1ff, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .dt-page-sub { font-size: 13px; color: var(--text3); margin-bottom: 32px; }
 
   .dt-tabs {
     display: flex; gap: 6px; margin-bottom: 28px;
@@ -81,50 +86,65 @@ const CSS = `
   .dt-tab:hover { color: var(--text); background: var(--glass); }
   .dt-tab.active {
     background: linear-gradient(135deg, #3b82f6, #6366f1); color: white;
-    box-shadow: 0 0 18px rgba(59,130,246,0.38), inset 0 1px 0 rgba(255,255,255,0.22);
+    box-shadow: 0 0 22px rgba(59,130,246,0.38), inset 0 1px 0 rgba(255,255,255,0.22);
   }
 
   .dt-card {
     background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(59,130,246,0.03), rgba(255,255,255,0.02));
-    border: 1px solid var(--border); border-radius: 24px; padding: 28px;
+    border: 1px solid var(--border); border-radius: 20px; padding: 28px;
     backdrop-filter: blur(36px) saturate(130%); position: relative; overflow: hidden;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.35);
+    transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .dt-card:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(59,130,246,0.05), rgba(255,255,255,0.03));
+    border-color: rgba(255,255,255,0.25);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 40px rgba(0,0,0,0.45);
+    transform: translateY(-4px);
   }
   .dt-card::before {
-    content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    z-index: 1;
   }
   .dt-card::after {
-    content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.14), transparent);
+    content: ''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.18), transparent);
+    z-index: 1;
   }
 
   .dt-textarea {
-    width: 100%; background: rgba(0,0,0,0.25);
-    border: 1px solid rgba(255,255,255,0.07); border-radius: 16px;
-    padding: 18px 20px; color: var(--text); font-size: 14.5px;
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+    padding: 16px 20px; color: var(--text); font-size: 14px;
     font-family: 'Outfit', sans-serif; resize: vertical; outline: none;
     line-height: 1.7; transition: border-color 0.2s; box-sizing: border-box; min-height: 200px;
   }
-  .dt-textarea:focus { border-color: rgba(59,130,246,0.4); box-shadow: 0 0 0 3px rgba(59,130,246,0.08); }
+  .dt-textarea:focus { border-color: rgba(59,130,246,0.45); }
   .dt-textarea::placeholder { color: var(--text3); }
 
   .dt-input {
-    width: 100%; background: rgba(0,0,0,0.25);
-    border: 1px solid rgba(255,255,255,0.07); border-radius: 14px;
-    padding: 14px 18px; color: var(--text); font-size: 14px;
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+    padding: 12px 16px; color: var(--text); font-size: 14px;
     font-family: 'Outfit', sans-serif; outline: none;
     transition: border-color 0.2s; box-sizing: border-box;
   }
-  .dt-input:focus { border-color: rgba(59,130,246,0.4); box-shadow: 0 0 0 3px rgba(59,130,246,0.08); }
+  .dt-input:focus { border-color: rgba(59,130,246,0.45); }
   .dt-input::placeholder { color: var(--text3); }
 
   .dt-drop {
-    border: 1.5px dashed rgba(255,255,255,0.1); border-radius: 18px;
+    border: 2px dashed rgba(255,255,255,0.12); border-radius: 16px;
     padding: 52px 24px; text-align: center; cursor: pointer;
-    transition: all 0.22s; background: rgba(0,0,0,0.15);
+    transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(59,130,246,0.02));
   }
-  .dt-drop:hover { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.04); box-shadow: 0 0 24px rgba(59,130,246,0.08); }
+  .dt-drop:hover { 
+    border-color: rgba(59,130,246,0.5); 
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(99,102,241,0.04)); 
+    box-shadow: inset 0 0 20px rgba(59,130,246,0.1), 0 0 32px rgba(59,130,246,0.15); 
+    transform: translateY(-2px);
+  }
   .dt-drop.has-file { border-color: rgba(59,130,246,0.35); border-style: solid; background: linear-gradient(145deg,rgba(59,130,246,0.07),rgba(99,102,241,0.04)); }
 
   .dt-sub-tabs { display: flex; gap: 6px; margin-bottom: 18px; }
@@ -145,24 +165,24 @@ const CSS = `
 
   .dt-btn-primary {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 32px; border-radius: 100px;
+    padding: 9px 18px; border-radius: 100px;
     background: linear-gradient(135deg, #3b82f6, #6366f1);
-    color: white; font-size: 14px; font-weight: 700; font-family: 'Outfit', sans-serif;
-    border: none; cursor: pointer; transition: all 0.22s;
-    box-shadow: 0 0 20px rgba(59,130,246,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+    color: white; font-size: 13px; font-weight: 600; font-family: 'Outfit', sans-serif;
+    border: none; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 0 22px rgba(59,130,246,0.38), inset 0 1px 0 rgba(255,255,255,0.22);
   }
-  .dt-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 32px rgba(59,130,246,0.5), inset 0 1px 0 rgba(255,255,255,0.25); }
-  .dt-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-  .dt-btn-primary.full { width: 100%; margin-top: 16px; padding: 14px; border-radius: 14px; }
+  .dt-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 32px rgba(59,130,246,0.52), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .dt-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+  .dt-btn-primary.full { width: 100%; margin-top: 16px; padding: 12px; border-radius: 12px; font-size: 14px; }
 
   .dt-btn-ghost {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 100%; padding: 12px; border-radius: 14px; margin-top: 14px;
+    width: 100%; padding: 12px; border-radius: 12px; margin-top: 14px;
     background: var(--glass); border: 1px solid var(--border);
-    color: var(--text2); font-size: 13.5px; font-weight: 500;
-    font-family: 'Outfit', sans-serif; cursor: pointer; transition: all 0.18s;
+    color: var(--text2); font-size: 13.5px; font-weight: 600;
+    font-family: 'Outfit', sans-serif; cursor: pointer; transition: all 0.2s;
   }
-  .dt-btn-ghost:hover { background: var(--glass2); color: var(--text); }
+  .dt-btn-ghost:hover { background: var(--glass2); color: var(--text); border-color: var(--border-b); }
 
   .dt-error {
     display: flex; align-items: center; gap: 10px; padding: 14px 18px;
@@ -171,20 +191,58 @@ const CSS = `
   }
 
   .dt-result {
-    margin-top: 20px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(59,130,246,0.025), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 32px;
-    backdrop-filter: blur(28px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 40px rgba(0,0,0,0.36);
+    margin-top: 24px;
+    border-radius: 20px; padding: 32px;
+    backdrop-filter: blur(36px) saturate(130%);
     position: relative; overflow: hidden;
+    transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .dt-result::before {
-    content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    z-index: 1;
   }
-  .dt-result-ai   { border-color: rgba(244,63,94,0.2);  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 40px rgba(244,63,94,0.08); }
-  .dt-result-human{ border-color: rgba(34,197,94,0.2);  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 40px rgba(34,197,94,0.06); }
-  .dt-result-news { border-color: rgba(59,130,246,0.2); }
+  .dt-result::after {
+    content: ''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.18), transparent);
+    z-index: 1;
+  }
+
+  .dt-result-ai {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(244,63,94,0.03)); 
+    border: 1px solid rgba(255,255,255,0.12); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.22), 0 8px 24px rgba(0,0,0,0.3), 0 0 20px rgba(244,63,94,0.08);
+  }
+  .dt-result-ai:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(244,63,94,0.06)); 
+    border-color: rgba(255,255,255,0.25); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.3), 0 16px 40px rgba(244,63,94,0.15); 
+    transform: translateY(-4px);
+  }
+
+  .dt-result-human {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(34,197,94,0.03)); 
+    border: 1px solid rgba(255,255,255,0.12); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.22), 0 8px 24px rgba(0,0,0,0.3), 0 0 20px rgba(34,197,94,0.08);
+  }
+  .dt-result-human:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(34,197,94,0.06)); 
+    border-color: rgba(255,255,255,0.25); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.3), 0 16px 40px rgba(34,197,94,0.15); 
+    transform: translateY(-4px);
+  }
+
+  .dt-result-news {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(59,130,246,0.03)); 
+    border: 1px solid rgba(255,255,255,0.12); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.22), 0 8px 24px rgba(0,0,0,0.3), 0 0 20px rgba(59,130,246,0.08);
+  }
+  .dt-result-news:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(59,130,246,0.06)); 
+    border-color: rgba(255,255,255,0.25); 
+    box-shadow: inset 0 1.5px 0 0 rgba(255,255,255,0.3), 0 16px 40px rgba(59,130,246,0.18); 
+    transform: translateY(-4px);
+  }
 
   .dt-verdict-emoji { font-size: 52px; margin-bottom: 12px; display: block; }
   .dt-verdict-title { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 4px; }
@@ -197,7 +255,7 @@ const CSS = `
   .dt-score-bar { height: 5px; background: rgba(255,255,255,0.06); border-radius: 100px; }
   .dt-score-fill { height: 100%; border-radius: 100px; transition: width 0.8s ease; }
 
-  .dt-box { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(0,0,0,0.2); border: 1px solid var(--border); }
+  .dt-box { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
   .dt-box-blue { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.12); }
   .dt-box-red  { background: rgba(244,63,94,0.06); border-color: rgba(244,63,94,0.14); }
   .dt-box-label { color: var(--text3); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
@@ -332,7 +390,7 @@ export default function Detect() {
   return (
     <div>
       <div className="dt-bg">
-        <div className="dt-orb dt-o1" /><div className="dt-orb dt-o2" /><div className="dt-grid" />
+        <div className="dt-orb dt-o1" /><div className="dt-orb dt-o2" /><div className="dt-orb dt-o3" /><div className="dt-grid" />
       </div>
 
       <nav className="dt-nav">
