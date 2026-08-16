@@ -247,7 +247,11 @@ export default function Signup() {
       await signup(form.name, form.email, form.password)
       navigate('/dashboard')
     } catch (e: any) {
-      setError(e.response?.data?.error || 'Failed to create account.')
+      if (!e.response) {
+        setError('Cannot connect to server. Is the backend running?');
+      } else {
+        setError(e.response?.data?.error || 'Failed to create account.')
+      }
     } finally { setLoading(false) }
   }
 

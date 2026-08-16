@@ -230,7 +230,11 @@ export default function Login() {
       await login(form.email, form.password)
       navigate('/dashboard')
     } catch (e: any) {
-      setError(e.response?.data?.error || 'Invalid email or password.')
+      if (!e.response) {
+        setError('Cannot connect to server. Is the backend running?');
+      } else {
+        setError(e.response?.data?.error || 'Invalid email or password.')
+      }
     } finally { setLoading(false) }
   }
 

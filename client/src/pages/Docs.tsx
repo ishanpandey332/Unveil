@@ -126,7 +126,7 @@ export default function Docs() {
 
   const snippets = {
     text: {
-      curl: `curl -X POST "http://localhost:5000/api/detect/text" \\
+      curl: `curl -X POST "http://localhost:8000/api/detect/text" \\
   -H "Content-Type: application/json" \\
   -H "x-api-key: ${activeKeyStr}" \\
   -d '{
@@ -134,7 +134,7 @@ export default function Docs() {
   }'`,
       node: `const axios = require('axios');
 
-axios.post('http://localhost:5000/api/detect/text', {
+axios.post('http://localhost:8000/api/detect/text', {
   text: 'Delving into this multifaceted topic, it is important to note that the paradigm shift...'
 }, {
   headers: {
@@ -145,7 +145,7 @@ axios.post('http://localhost:5000/api/detect/text', {
 .catch(err => console.error(err.response.data));`,
       python: `import requests
 
-url = "http://localhost:5000/api/detect/text"
+url = "http://localhost:8000/api/detect/text"
 headers = {
     "x-api-key": "${activeKeyStr}"
 }
@@ -157,7 +157,7 @@ response = requests.post(url, json=data, headers=headers)
 print(response.json())`
     },
     url: {
-      curl: `curl -X POST "http://localhost:5000/api/detect/url" \\
+      curl: `curl -X POST "http://localhost:8000/api/detect/url" \\
   -H "Content-Type: application/json" \\
   -H "x-api-key: ${activeKeyStr}" \\
   -d '{
@@ -165,7 +165,7 @@ print(response.json())`
   }'`,
       node: `const axios = require('axios');
 
-axios.post('http://localhost:5000/api/detect/url', {
+axios.post('http://localhost:8000/api/detect/url', {
   url: 'https://en.wikipedia.org/wiki/Artificial_intelligence'
 }, {
   headers: {
@@ -176,7 +176,7 @@ axios.post('http://localhost:5000/api/detect/url', {
 .catch(err => console.error(err.response.data));`,
       python: `import requests
 
-url = "http://localhost:5000/api/detect/url"
+url = "http://localhost:8000/api/detect/url"
 headers = {
     "x-api-key": "${activeKeyStr}"
 }
@@ -188,7 +188,7 @@ response = requests.post(url, json=data, headers=headers)
 print(response.json())`
     },
     image: {
-      curl: `curl -X POST "http://localhost:5000/api/detect/image" \\
+      curl: `curl -X POST "http://localhost:8000/api/detect/image" \\
   -H "x-api-key: ${activeKeyStr}" \\
   -F "image=@/path/to/image.jpg"`,
       node: `const axios = require('axios');
@@ -198,7 +198,7 @@ const FormData = require('form-data');
 const form = new FormData();
 form.append('image', fs.createReadStream('./image.jpg'));
 
-axios.post('http://localhost:5000/api/detect/image', form, {
+axios.post('http://localhost:8000/api/detect/image', form, {
   headers: {
     ...form.getHeaders(),
     'x-api-key': '${activeKeyStr}'
@@ -208,7 +208,7 @@ axios.post('http://localhost:5000/api/detect/image', form, {
 .catch(err => console.error(err.response.data));`,
       python: `import requests
 
-url = "http://localhost:5000/api/detect/image"
+url = "http://localhost:8000/api/detect/image"
 headers = {
     "x-api-key": "${activeKeyStr}"
 }
@@ -220,7 +220,7 @@ response = requests.post(url, files=files, headers=headers)
 print(response.json())`
     },
     video: {
-      curl: `curl -X POST "http://localhost:5000/api/detect/video" \\
+      curl: `curl -X POST "http://localhost:8000/api/detect/video" \\
   -H "x-api-key: ${activeKeyStr}" \\
   -F "video=@/path/to/video.mp4"`,
       node: `const axios = require('axios');
@@ -230,7 +230,7 @@ const FormData = require('form-data');
 const form = new FormData();
 form.append('video', fs.createReadStream('./video.mp4'));
 
-axios.post('http://localhost:5000/api/detect/video', form, {
+axios.post('http://localhost:8000/api/detect/video', form, {
   headers: {
     ...form.getHeaders(),
     'x-api-key': '${activeKeyStr}'
@@ -240,7 +240,7 @@ axios.post('http://localhost:5000/api/detect/video', form, {
 .catch(err => console.error(err.response.data));`,
       python: `import requests
 
-url = "http://localhost:5000/api/detect/video"
+url = "http://localhost:8000/api/detect/video"
 headers = {
     "x-api-key": "${activeKeyStr}"
 }

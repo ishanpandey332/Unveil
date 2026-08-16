@@ -3,7 +3,7 @@ import axios from 'axios'
 // Use local server for development, deployed for production
 const api = axios.create({
   baseURL: import.meta.env.DEV
-    ? 'http://localhost:5000/api'
+    ? 'http://localhost:8000/api'
     : 'https://unveil-w8qy.onrender.com/api',
 })
 
