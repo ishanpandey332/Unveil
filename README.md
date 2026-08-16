@@ -1,18 +1,18 @@
-# 🔍 Unveil — Enterprise AI Content Detection Platform
+# 🔍 Unveil — AI Content Detection Platform
 
-> **Unveil** is a comprehensive, production-grade SaaS platform designed to detect synthetic media across **text, URLs, images, videos, and news claims**. Backed by advanced statistical heuristics, vision classifiers, and LLMs, Unveil helps organizations and developers establish trust in a digital-first world.
+Unveil is an AI content detection tool built to figure out if text, images, videos, or URLs are synthetic or human-generated. It uses various AI models (like LLaMA 3.3 and LLaMA 4 Scout) under the hood to analyze content and give you a confidence score.
 
 ---
 
 ## 🚀 Live Demo
 
-**Web Application**: **[https://unveil-drab-chi.vercel.app](https://unveil-drab-chi.vercel.app)**  
-**Developer Hub**: `/docs` (API access console)  
-**Accuracy Benchmarks**: `/benchmarks` (ROC curves and evaluation datasets)
+**Web App**: [https://unveil-drab-chi.vercel.app](https://unveil-drab-chi.vercel.app)  
+**Developer Docs**: `/docs` (API access)  
+**Benchmarks**: `/benchmarks`
 
 ---
 
-## 🖼️ User Interface Preview
+## 🖼️ Preview
 
 | Landing Page | Dashboard | Detect Page |
 | :---: | :---: | :---: |
@@ -20,86 +20,84 @@
 
 ---
 
-## ✨ Features
+## ✨ What it does
 
-- 📝 **Text Analysis** — Deep structural and burstiness checks powered by LLaMA 3.3 70B with interactive phrase highlighting.
-- 🖼️ **Image Vision Scanner** — Identifies synthetic patterns and metadata markers from generators like Midjourney v6 and DALL-E 3.
-- 🎬 **Video Deepfake Analyzer** — Decomposes video files or streams frame-by-frame via `ffmpeg` sampling and scores keyframes with LLaMA 4 Scout.
-- 📰 **Fake News claim Checker** — Integrates Google Fact Check API to compare inputs against verified journalistic claims.
-- 🧩 **Chrome Extension** — MV3 browser companion to scan web content directly via the right-click context menu.
+- 📝 **Text Analysis**: Checks text for AI-generated patterns and burstiness using LLaMA 3.3 70B, with phrase-by-phrase highlighting.
+- 🖼️ **Image Scanner**: Spots synthetic artifacts from generators like Midjourney or DALL-E.
+- 🎬 **Video Deepfake Checker**: Breaks down videos frame-by-frame and scores them with LLaMA 4 Scout.
+- 📰 **Fake News Checker**: Cross-references claims against verified sources using the Google Fact Check API.
+- 🧩 **Chrome Extension**: Lets you right-click and scan web content directly from your browser.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React + Vite + Tailwind CSS + Recharts (data visualization) + jsPDF (report generation)
-- **Backend**: Node.js + Express + Razorpay SDK (subscriptions)
-- **Database & Auth**: PostgreSQL + Prisma + JWT
-- **Core AI models**: LLaMA-3.3-70B, LLaMA-4-Scout-17B, Sightengine, ZeroGPT API
+- **Frontend**: React, Vite, Tailwind CSS, Recharts (for charts), jsPDF
+- **Backend**: Python, FastAPI, SQLAlchemy, Alembic
+- **Database**: PostgreSQL
+- **Auth & Payments**: JWT, Stripe / Razorpay
+- **AI Models**: LLaMA-3.3-70B, LLaMA-4-Scout-17B, Sightengine, ZeroGPT API
 
 ---
 
-## ⚙️ Setup & Installation
+## ⚙️ Running Locally
 
 ### Prerequisites
+- Python 3.10+
 - Node.js v18+
-- `ffmpeg` installed on the system and added to your environmental `PATH`
+- `ffmpeg` installed and added to your `PATH` (needed for video processing)
+- PostgreSQL database
 
-### 1. Clone & Install
+### 1. Clone the repo
 ```bash
 git clone https://github.com/ishanpandey332/Unveil.git
 cd Unveil
 ```
 
-### 2. Configure Backend
+### 2. Backend Setup (FastAPI)
 ```bash
-cd server
-npm install
+cd backend
+python -m venv venv
+# Windows: venv\Scripts\activate
+# Mac/Linux: source venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Create a `server/.env` file with the following variables:
+Create a `.env` file in the `backend` folder:
 ```env
-PORT=5000
+PORT=8000
 DATABASE_URL="postgresql://user:password@localhost:5432/unveil"
-GROQ_API_KEY=your_groq_api_key
-SIGHTENGINE_USER=your_sightengine_user_id
-SIGHTENGINE_SECRET=your_sightengine_secret
-GOOGLE_FACT_CHECK_KEY=your_google_fact_check_api_key
-JWT_SECRET=your_jwt_secret_signing_key
-
-
-
-Start the backend:
-```bash
-npm run dev
+GROQ_API_KEY=your_key
+SIGHTENGINE_USER=your_user
+SIGHTENGINE_SECRET=your_secret
+GOOGLE_FACT_CHECK_KEY=your_key
+JWT_SECRET=your_secret
 ```
 
-### 3. Configure Frontend
+Set up the database and run the server:
+```bash
+alembic upgrade head
+python run.py
+```
+*The API will be running on `http://localhost:8000`.*
+
+### 3. Frontend Setup (React)
 ```bash
 cd ../client
 npm install
 npm run dev
 ```
-Open **http://localhost:5173** to view the app.
+*Open `http://localhost:5173` to see the app.*
 
 ---
 
-## 🗄️ Database Schema & Migrations
+## 🧩 API Usage Example
 
-Run Prisma migrations to set up the tables:
-```bash
-cd server
-npx prisma migrate dev --name init
-```
-
----
-
-## 🧩 Developer API Example
-Authenticate by passing `x-api-key` in your headers.
+You can hit the API directly if you pass your `x-api-key`.
 
 **Request**:
 ```bash
-curl -X POST "http://localhost:5000/api/detect/text" \
+curl -X POST "http://localhost:8000/api/v1/detect/text" \
   -H "Content-Type: application/json" \
   -H "x-api-key: uv_live_your_key_here" \
   -d '{"text": "Your textual snippet to analyze..."}'
@@ -120,11 +118,9 @@ curl -X POST "http://localhost:5000/api/detect/text" \
 
 ---
 
-## 👥 Team
-Built by **Ishan Pandey** — B.Tech CSE, GL Bajaj Institute of Technology and Management.
+## 👥 Built By
+**Ishan Pandey**
 *GitHub*: [ishanpandey332](https://github.com/ishanpandey332)
-
----
 
 ## 📄 License
 MIT License
