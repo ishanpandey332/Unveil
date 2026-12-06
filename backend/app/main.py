@@ -40,6 +40,7 @@ app.add_middleware(
 # Mount routers
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(detect.router, prefix="/api/detect", tags=["detect"])
+app.include_router(detect.router, prefix="/api/v1/detect", tags=["detect-v1"])
 app.include_router(stripe.router, prefix="/api/stripe", tags=["stripe"])
 app.include_router(payments.router, prefix="/api/payments", tags=["payments"])
 

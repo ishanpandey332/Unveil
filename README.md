@@ -1,126 +1,102 @@
-# 🔍 Unveil — AI Content Detection Platform
+# Unveil
 
-Unveil is an AI content detection tool built to figure out if text, images, videos, or URLs are synthetic or human-generated. It uses various AI models (like LLaMA 3.3 and LLaMA 4 Scout) under the hood to analyze content and give you a confidence score.
+Web app and Chrome extension for detecting AI-generated text, images, video clips, and unverified news claims.
 
----
+Live demo: https://unveil-drab-chi.vercel.app
 
-## 🚀 Live Demo
-
-**Web App**: [https://unveil-drab-chi.vercel.app](https://unveil-drab-chi.vercel.app)  
-**Developer Docs**: `/docs` (API access)  
-**Benchmarks**: `/benchmarks`
-
----
-
-## 🖼️ Preview
+## Preview
 
 | Landing Page | Dashboard | Detect Page |
 | :---: | :---: | :---: |
 | ![Landing Page](assets/landing.png) | ![Dashboard](assets/dashboard.png) | ![Detect Page](assets/detect.png) |
 
----
+## ✨ Features
 
-## ✨ What it does
+- **Text and URL detection**: Computes local token perplexity and sentence burstiness using `distilgpt2` (`transformers` + `torch`), then runs structured JSON analysis with `openai/gpt-oss-120b` (falling back to `openai/gpt-oss-20b`) on Groq for phrase-level highlights.
+- **Image detection**: Uses `qwen/qwen3.8-27b` on Groq (with optional `gemini-3.8-flash` fallback via Google AI Studio) and optional Sightengine GenAI scoring (cached and rate-capped to 500/day).
+- **Video deepfake detection**: Extracts frames with `ffmpeg` and scores them per frame with `qwen/qwen3.8-27b` (or Sightengine for direct video URLs).
+- **Fake news and claim check**: Checks the Google Fact Check API first and falls back to live DuckDuckGo search (`ddgs`) and Wikipedia snippets evaluated by `openai/gpt-oss-120b`.
+- **Chrome extension**: Right-click context menu to scan selected text, images, or claims directly from the browser.
 
-- 📝 **Text Analysis**: Checks text for AI-generated patterns and burstiness using LLaMA 3.3 70B, with phrase-by-phrase highlighting.
-- 🖼️ **Image Scanner**: Spots synthetic artifacts from generators like Midjourney or DALL-E.
-- 🎬 **Video Deepfake Checker**: Breaks down videos frame-by-frame and scores them with LLaMA 4 Scout.
-- 📰 **Fake News Checker**: Cross-references claims against verified sources using the Google Fact Check API.
-- 🧩 **Chrome Extension**: Lets you right-click and scan web content directly from your browser.
+## Stack
 
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React, Vite, Tailwind CSS, Recharts (for charts), jsPDF
-- **Backend**: Python, FastAPI, SQLAlchemy, Alembic
+- **Frontend**: React, Vite, Tailwind CSS, Recharts, jsPDF
+- **Backend**: Python, FastAPI, SQLAlchemy (async), Alembic
 - **Database**: PostgreSQL
-- **Auth & Payments**: JWT, Stripe / Razorpay
-- **AI Models**: LLaMA-3.3-70B, LLaMA-4-Scout-17B, Sightengine, ZeroGPT API
+- **Auth & Billing**: JWT, Stripe / Razorpay
+- **Models & Search**: `distilgpt2` (`transformers`), Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`), optional Google AI Studio (`gemini-3.8-flash`), optional Sightengine, Google Fact Check API, DuckDuckGo (`ddgs`), Wikipedia REST API
 
----
-
-## ⚙️ Running Locally
+## Local Setup
 
 ### Prerequisites
+
 - Python 3.10+
-- Node.js v18+
-- `ffmpeg` installed and added to your `PATH` (needed for video processing)
-- PostgreSQL database
+- Node.js 18+
+- PostgreSQL
+- `ffmpeg` on `PATH` (for uploaded video frame extraction)
 
-### 1. Clone the repo
-```bash
-git clone https://github.com/ishanpandey332/Unveil.git
-cd Unveil
-```
+### 1. Backend
 
-### 2. Backend Setup (FastAPI)
 ```bash
 cd backend
 python -m venv venv
 # Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
+# macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the `backend` folder:
-```env
-PORT=8000
-DATABASE_URL="postgresql://user:password@localhost:5432/unveil"
-GROQ_API_KEY=your_key
-SIGHTENGINE_USER=your_user
-SIGHTENGINE_SECRET=your_secret
-GOOGLE_FACT_CHECK_KEY=your_key
-JWT_SECRET=your_secret
+Copy `backend/.env.example` to `backend/.env` and fill in your values:
+
+```bash
+cp .env.example .env
 ```
 
-Set up the database and run the server:
+Run migrations and start the API:
+
 ```bash
 alembic upgrade head
 python run.py
 ```
-*The API will be running on `http://localhost:8000`.*
 
-### 3. Frontend Setup (React)
+The API runs on `http://localhost:8000` (Swagger UI at `http://localhost:8000/docs`).
+
+### 2. Frontend
+
 ```bash
-cd ../client
+cd client
 npm install
 npm run dev
 ```
-*Open `http://localhost:5173` to see the app.*
 
----
+Open `http://localhost:5173`.
 
-## 🧩 API Usage Example
+## API Example
 
-You can hit the API directly if you pass your `x-api-key`.
-
-**Request**:
 ```bash
 curl -X POST "http://localhost:8000/api/v1/detect/text" \
   -H "Content-Type: application/json" \
-  -H "x-api-key: uv_live_your_key_here" \
-  -d '{"text": "Your textual snippet to analyze..."}'
+  -H "Authorization: Bearer <your_jwt_token>" \
+  -d '{"text": "Your sample text to analyze (minimum 50 characters)..."}'
 ```
 
-**Response**:
+Response:
+
 ```json
 {
   "success": true,
   "verdict": "ai",
-  "confidence": 98.4,
+  "confidence": 72,
   "scores": {
-    "ai": 98,
-    "human": 2
+    "ai": 72,
+    "human": 28
   }
 }
 ```
 
----
+## Author
 
-## 👥 Built By
-**Ishan Pandey**
-*GitHub*: [ishanpandey332](https://github.com/ishanpandey332)
+Ishan Pandey ([github.com/ishanpandey332](https://github.com/ishanpandey332))
 
-## 📄 License
-MIT License
+## License
+
+MIT

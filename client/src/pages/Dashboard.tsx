@@ -447,7 +447,7 @@ const HowItWorksModal = ({ onClose }) => (
     <div className="uv-modal-sub">3-step AI content detection</div>
     {[
       { step: '01', title: 'Submit Content', desc: 'Paste text, upload an image, video, or enter a news claim.', icon: '📤' },
-      { step: '02', title: 'AI Analysis', desc: 'Groq LLaMA for text, Sightengine for images/video, Google Fact Check for news.', icon: '🧠' },
+      { step: '02', title: 'AI Analysis', desc: 'distilgpt2 + Groq GPT-OSS for text, Qwen Vision / Sightengine for images & video, and Fact Check + Web Search for news.', icon: '🧠' },
       { step: '03', title: 'Get Results', desc: 'Receive confidence scores, analysis breakdown, and save to history.', icon: '📊' },
     ].map((s, i) => (
       <div key={i} style={{ display: 'flex', gap: 14, marginBottom: 16, padding: 16, background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.12)', borderRadius: 14 }}>
@@ -463,7 +463,7 @@ const HowItWorksModal = ({ onClose }) => (
     ))}
     <div style={{ padding: 14, background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.14)', borderRadius: 12, marginTop: 4 }}>
       <p style={{ color: '#93c5fd', fontSize: 12, fontWeight: 700, marginBottom: 4, letterSpacing: 0.5 }}>DETECTION TECH</p>
-      <p style={{ color: 'var(--text2)', fontSize: 13, lineHeight: 1.6 }}>Text: Groq LLaMA 3.3 70B · Images: Sightengine GenAI · Video: Frame extraction · News: Google Fact Check</p>
+      <p style={{ color: 'var(--text2)', fontSize: 13, lineHeight: 1.6 }}>Text: distilgpt2 + Groq GPT-OSS · Images & Video: Qwen 3.8 Vision / Sightengine · News: Google Fact Check + DuckDuckGo/Wikipedia</p>
     </div>
   </Modal>
 )
@@ -478,9 +478,9 @@ const AboutModal = ({ onClose }) => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
       {[
         { label: 'Frontend', value: 'React + Vite + Tailwind' },
-        { label: 'Backend', value: 'Node.js + Express' },
-        { label: 'Database', value: 'Prisma (PostgreSQL)' },
-        { label: 'AI Engine', value: 'Groq + Sightengine' },
+        { label: 'Backend', value: 'Python + FastAPI' },
+        { label: 'Database', value: 'SQLAlchemy (PostgreSQL)' },
+        { label: 'AI Engine', value: 'distilgpt2 + Groq + Qwen/Gemini' },
       ].map((t, i) => (
         <div key={i} style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.12)', borderRadius: 12, padding: '12px 14px' }}>
           <div style={{ color: 'var(--text3)', fontSize: 10, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 }}>{t.label}</div>

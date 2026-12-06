@@ -7,14 +7,18 @@ class Settings(BaseSettings):
     database_url: str = Field(..., validation_alias="DATABASE_URL")
     
     # Groq AI
-    groq_api_key: str = Field(..., validation_alias="GROQ_API_KEY")
+    groq_api_key: str | None = Field(None, validation_alias="GROQ_API_KEY")
+
+    # Google AI Studio (Optional free-tier vision/video fallback)
+    gemini_api_key: str | None = Field(None, validation_alias="GEMINI_API_KEY")
     
-    # Sightengine
-    sightengine_user: str = Field(..., validation_alias="SIGHTENGINE_USER")
-    sightengine_secret: str = Field(..., validation_alias="SIGHTENGINE_SECRET")
+    # Sightengine (Optional - image/video only, 500/day free quota)
+    sightengine_user: str | None = Field(None, validation_alias="SIGHTENGINE_USER")
+    sightengine_secret: str | None = Field(None, validation_alias="SIGHTENGINE_SECRET")
+    sightengine_daily_limit: int = Field(500, validation_alias="SIGHTENGINE_DAILY_LIMIT")
     
-    # Google Fact Check
-    google_fact_check_key: str = Field(..., validation_alias="GOOGLE_FACT_CHECK_KEY")
+    # Google Fact Check (Optional - fake news only)
+    google_fact_check_key: str | None = Field(None, validation_alias="GOOGLE_FACT_CHECK_KEY")
     
     # JWT Auth
     jwt_secret: str = Field(..., validation_alias="JWT_SECRET")
